@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17243a">
+  <title>SVG Cleaner + Text Extractor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">SVG</div>
+    <div>
+      <h1>SVG Cleaner <span>+</span> Text Extractor</h1>
+      <p>Clean vector artwork and extract text from SVG files</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MOBILE WEB TOOL</p>
+        <h2>Your SVG workflow,<br><em>in one place.</em></h2>
+        <p class="intro-copy">Open an SVG, remove decorative line elements, and extract letters and numbers — right in your browser.</p>
+      </div>
+      <div class="intro-icon" aria-hidden="true">⌁</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><span class="step">01</span><h3>Input SVG code</h3></div>
+        <label class="upload-button" for="fileInput">＋ Open SVG / TXT</label>
+        <input id="fileInput" type="file" accept=".svg,.txt,image/svg+xml,text/plain">
+      </div>
+      <textarea id="inputSvg" class="code-area input-area" spellcheck="false" placeholder="Paste your SVG/XML code here, or open an SVG file..."></textarea>
+      <div class="action-row">
+        <button id="cleanBtn" class="button gold">Remove lines + clean SVG</button>
+        <button id="extractBtn" class="button navy">Extract text</button>
+        <button id="clearBtn" class="button light">Clear all</button>
+      </div>
+      <p id="status" class="status" role="status">Ready — paste SVG code or open a file.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><span class="step">02</span><h3>Cleaned SVG code</h3></div>
+        <div class="mini-actions">
+          <button id="copySvgBtn" class="button light small">Copy SVG</button>
+          <button id="saveSvgBtn" class="button light small">Save SVG</button>
+        </div>
+      </div>
+      <textarea id="outputSvg" class="code-area output-area" spellcheck="false" placeholder="Your cleaned SVG will appear here..."></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><span class="step">03</span><h3>Extracted text</h3></div>
+        <button id="copyTextBtn" class="button light small">Copy text</button>
+      </div>
+      <textarea id="extractedText" class="result-area" spellcheck="false" placeholder="Extracted A-Z, a-z and 0-9 text will appear here..."></textarea>
+      <div class="stats">
+        <div><span class="stat-label">Characters</span><strong id="charCount">0</strong></div>
+        <div><span class="stat-label">Without spaces</span><strong id="compactCount">0</strong></div>
+      </div>
+      <p id="method" class="method">Extraction method: —</p>
+    </section>
+
+    <section class="note">
+      <strong>How extraction works</strong>
+      <p>Actual SVG &lt;text&gt; elements are read directly. If text has been converted into vector shapes (&lt;path&gt;), the app renders the SVG and uses Tesseract OCR. Per-character path OCR is also attempted for CAPTCHA-style SVGs. OCR can misread decorative or distorted fonts, so verify the result.</p>
+    </section>
+
+    <footer>Runs locally in your browser. Your SVG is not uploaded to a server.</footer>
+  </main>
+
+  <div id="busy" class="busy hidden" aria-live="polite">
+    <div class="spinner"></div><div><strong id="busyTitle">Processing…</strong><span id="busyDetail">Please wait</span></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
