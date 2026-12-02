@@ -7,7 +7,7 @@ A responsive browser-based version of the Python Tkinter SVG Cleaner + Text Extr
 - Remove unfilled `path`, `line`, `polyline`, and `polygon` elements that have an explicit visible stroke (same core rule as the Python version).
 - Extract real SVG `<text>` nodes directly.
 - OCR vector/outlined text using Tesseract.js.
-- Attempts per-glyph OCR for SVGs where each character is a separate path/polygon.
+- Attempts general-purpose OCR for SVGs where each character is a separate path/polygon.
 - Copy SVG/text, download cleaned SVG, and count characters with/without whitespace.
 - Responsive layout for phones, tablets, and desktop.
 
